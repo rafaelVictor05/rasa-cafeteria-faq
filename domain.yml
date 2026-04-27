@@ -6,22 +6,37 @@ intents:
   - perguntar_horario
   - perguntar_cardapio
   - perguntar_localizacao
+  - pedir_cafe
+
+entities:
+  - tipo_cafe
+
+slots:
+  tipo_cafe:
+    type: text
+    influence_conversation: true
+    mappings:
+      - type: from_entity
+        entity: tipo_cafe
+
+actions:
+  - action_calcular_pedido
 
 responses:
   utter_saudar:
   - text: "Olá! Bem-vindo ao Café da Esquina ☕. Como posso te ajudar hoje?"
 
   utter_despedir:
-  - text: "Tchauzinho! Volte sempre para um cafezinho quentinho."
+  - text: "Tchauzinho! Volte sempre."
 
   utter_horario:
-  - text: "Nós funcionamos de Segunda a Sexta, das 08h às 18h, e aos Sábados das 09h às 14h."
+  - text: "Nós funcionamos de Segunda a Sexta, das 08h às 18h."
 
   utter_cardapio:
-  - text: "Temos cafés expressos, capuccinos, pães de queijo quentinhos e fatias de bolo de cenoura com chocolate!"
+  - text: "Temos cafés expressos (R$ 5), capuccinos (R$ 8) e mochas (R$ 10)."
 
   utter_localizacao:
-  - text: "Estamos localizados na Rua das Flores, número 123, bem no centro da cidade."
+  - text: "Estamos localizados na Rua das Flores, 123."
 
 session_config:
   session_expiration_time: 60

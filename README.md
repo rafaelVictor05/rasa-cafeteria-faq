@@ -37,16 +37,23 @@ pip install rasa
 rasa train
 ```
 
-### 2. Conversar com o bot no terminal
-
+### 2. Conversar com o bot
 ```bash
-rasa shell
+# Certifique-se de que o venv está ativado
+rasa run --enable-api --cors "*"
 ```
 
-### 3. Iniciar o servidor REST (API)
+Em outro terminal, rode o frontend:
 
 ```bash
-rasa run
+python -m http.server 8000
+```
+
+
+Em outro terminal, rode o actions:
+
+```bash
+rasa run actions
 ```
 
 O servidor sobe em `http://localhost:5005`. Para enviar uma mensagem via REST:

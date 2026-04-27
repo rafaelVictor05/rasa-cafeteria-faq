@@ -36,3 +36,11 @@ nlu:
     - qual o endereco?
     - como chego ai?
     - localizacao
+
+- intent: pedir_cafe
+  examples: |
+    - quero um [expresso](tipo_cafe)
+    - me ve um [capuccino](tipo_cafe)
+    - gostaria de pedir um [mocha](tipo_cafe)
+    - um [expresso](tipo_cafe) por favor
+    - quero comprar um [capuccino](tipo_cafe)

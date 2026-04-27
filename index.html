@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Café da Esquina - Chat</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4ece1; /* Cor de creme/leite */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .chat-container {
+            width: 350px;
+            background-color: #ffffff;
+            border-radius: 10px;
+            box-shadow: 0px 4px 10px rgba(0,0,0,0.2);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+        .chat-header {
+            background-color: #5c3a21; /* Cor de grão de café */
+            color: white;
+            padding: 15px;
+            text-align: center;
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+        .chat-box {
+            height: 400px;
+            padding: 15px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            background-color: #faf6f0;
+        }
+        .message {
+            max-width: 80%;
+            padding: 10px;
+            border-radius: 10px;
+            font-size: 0.9em;
+            line-height: 1.4;
+        }
+        .bot-msg {
+            background-color: #e0d4c8;
+            color: #332115;
+            align-self: flex-start;
+            border-bottom-left-radius: 0;
+        }
+        .user-msg {
+            background-color: #5c3a21;
+            color: white;
+            align-self: flex-end;
+            border-bottom-right-radius: 0;
+        }
+        .chat-input {
+            display: flex;
+            border-top: 1px solid #ccc;
+        }
+        .chat-input input {
+            flex: 1;
+            padding: 15px;
+            border: none;
+            outline: none;
+        }
+        .chat-input button {
+            padding: 15px;
+            background-color: #8c5b35;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        .chat-input button:hover {
+            background-color: #5c3a21;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="chat-container">
+        <div class="chat-header">☕ Café da Esquina</div>
+        
+        <div class="chat-box" id="chat-box">
+            <!-- Mensagem inicial fixa do bot -->
+            <div class="message bot-msg">Olá! Sou o assistente virtual do Café da Esquina. Como posso ajudar?</div>
+        </div>
+
+        <div class="chat-input">
+            <input type="text" id="user-input" placeholder="Digite sua mensagem..." onkeypress="handleKeyPress(event)">
+            <button onclick="sendMessage()">Enviar</button>
+        </div>
+    </div>
+
+    <script>
+        // Função para adicionar mensagens na tela
+        function addMessage(text, sender) {
+            const chatBox = document.getElementById("chat-box");
+            const msgDiv = document.createElement("div");
+            msgDiv.classList.add("message");
+            
+            if (sender === "user") {
+                msgDiv.classList.add("user-msg");
+            } else {
+                msgDiv.classList.add("bot-msg");
+            }
+            
+            msgDiv.innerText = text;
+            chatBox.appendChild(msgDiv);
+            chatBox.scrollTop = chatBox.scrollHeight; // Rola para o fim
+        }
+
+        // Função para enviar mensagem pressionando a tecla "Enter"
+        function handleKeyPress(event) {
+            if (event.key === "Enter") {
+                sendMessage();
+            }
+        }
+
+        // Função principal: Envia a mensagem do usuário para o Rasa via API
+        function sendMessage() {
+            const inputField = document.getElementById("user-input");
+            const userText = inputField.value.trim();
+
+            if (userText === "") return;
+
+            // 1. Mostra a mensagem do usuário na tela
+            addMessage(userText, "user");
+            inputField.value = ""; // Limpa o campo
+
+            // 2. Envia para o servidor do Rasa (Backend)
+            fetch("http://localhost:5005/webhooks/rest/webhook", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    sender: "usuario123", // ID único do usuário
+                    message: userText
+                })
+            })
+            .then(response => response.json())
+            .then(data => {
+                // 3. Recebe a resposta do Rasa e mostra na tela
+                if (data && data.length > 0) {
+                    data.forEach(msg => {
+                        addMessage(msg.text, "bot");
+                    });
+                }
+            })
+            .catch(error => {
+                console.error("Erro ao conectar com o Rasa:", error);
+                addMessage("Desculpe, estou offline no momento. Ligue o servidor do Rasa.", "bot");
+            });
+        }
+    </script>
+</body>
+</html>

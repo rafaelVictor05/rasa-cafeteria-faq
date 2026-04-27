@@ -26,3 +26,8 @@ stories:
   steps:
   - intent: despedir
   - action: utter_despedir
+
+- story: Cliente faz um pedido de cafe
+  steps:
+  - intent: pedir_cafe
+  - action: action_calcular_pedido
