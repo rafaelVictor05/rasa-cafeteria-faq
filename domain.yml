@@ -1,0 +1,28 @@
+version: "3.1"
+
+intents:
+  - saudar
+  - despedir
+  - perguntar_horario
+  - perguntar_cardapio
+  - perguntar_localizacao
+
+responses:
+  utter_saudar:
+  - text: "Olá! Bem-vindo ao Café da Esquina ☕. Como posso te ajudar hoje?"
+
+  utter_despedir:
+  - text: "Tchauzinho! Volte sempre para um cafezinho quentinho."
+
+  utter_horario:
+  - text: "Nós funcionamos de Segunda a Sexta, das 08h às 18h, e aos Sábados das 09h às 14h."
+
+  utter_cardapio:
+  - text: "Temos cafés expressos, capuccinos, pães de queijo quentinhos e fatias de bolo de cenoura com chocolate!"
+
+  utter_localizacao:
+  - text: "Estamos localizados na Rua das Flores, número 123, bem no centro da cidade."
+
+session_config:
+  session_expiration_time: 60
+  carry_over_slots_to_new_session: true

@@ -1,0 +1,28 @@
+version: "3.1"
+
+stories:
+
+- story: Caminho feliz - Saudacao
+  steps:
+  - intent: saudar
+  - action: utter_saudar
+
+- story: Perguntar sobre horario
+  steps:
+  - intent: perguntar_horario
+  - action: utter_horario
+
+- story: Perguntar sobre cardapio
+  steps:
+  - intent: perguntar_cardapio
+  - action: utter_cardapio
+
+- story: Perguntar sobre localizacao
+  steps:
+  - intent: perguntar_localizacao
+  - action: utter_localizacao
+
+- story: Despedida
+  steps:
+  - intent: despedir
+  - action: utter_despedir

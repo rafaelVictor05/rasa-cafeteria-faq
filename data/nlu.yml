@@ -1,0 +1,38 @@
+version: "3.1"
+
+nlu:
+- intent: saudar
+  examples: |
+    - oi
+    - ola
+    - bom dia
+    - boa tarde
+    - e ai
+
+- intent: despedir
+  examples: |
+    - tchau
+    - ate logo
+    - adeus
+    - valeu
+
+- intent: perguntar_horario
+  examples: |
+    - que horas voces abrem?
+    - qual o horario de funcionamento?
+    - voces estao abertos ate que horas?
+    - horario
+
+- intent: perguntar_cardapio
+  examples: |
+    - o que tem para comer?
+    - me mostre o cardapio
+    - voces vendem bolo?
+    - quais as opcoes de cafe?
+
+- intent: perguntar_localizacao
+  examples: |
+    - onde voces ficam?
+    - qual o endereco?
+    - como chego ai?
+    - localizacao

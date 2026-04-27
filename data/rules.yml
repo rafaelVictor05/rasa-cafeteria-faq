@@ -1,0 +1,8 @@
+version: "3.1"
+
+rules:
+
+- rule: Responder tchau a qualquer momento
+  steps:
+  - intent: despedir
+  - action: utter_despedir
