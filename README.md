@@ -2,15 +2,22 @@
 
 Chatbot para atendimento automatizado do **Café da Esquina**, construído com [Rasa Open Source](https://rasa.com/). O bot responde perguntas frequentes dos clientes via chat, como horário de funcionamento, cardápio e localização.
 
+## Desenvolvido por
+
+- Frederico Pessoa Barbosa
+- Guilherme Dilio de Souza
+- Jorge Luiz Patrocinio dos Santos
+- Rafael Victor Redoval De Souza
+
 ## Funcionalidades
 
-| Intenção | Exemplos de mensagem |
-|---|---|
-| Saudação | "oi", "bom dia", "e aí" |
-| Despedida | "tchau", "até logo", "valeu" |
-| Horário de funcionamento | "que horas vocês abrem?", "horário" |
-| Cardápio | "o que tem para comer?", "quais as opções de café?" |
-| Localização | "onde vocês ficam?", "qual o endereço?" |
+| Intenção                 | Exemplos de mensagem                                |
+| ------------------------ | --------------------------------------------------- |
+| Saudação                 | "oi", "bom dia", "e aí"                             |
+| Despedida                | "tchau", "até logo", "valeu"                        |
+| Horário de funcionamento | "que horas vocês abrem?", "horário"                 |
+| Cardápio                 | "o que tem para comer?", "quais as opções de café?" |
+| Localização              | "onde vocês ficam?", "qual o endereço?"             |
 
 ## Pré-requisitos
 
@@ -38,6 +45,7 @@ rasa train
 ```
 
 ### 2. Conversar com o bot
+
 ```bash
 # Certifique-se de que o venv está ativado
 rasa run --enable-api --cors "*"
@@ -48,7 +56,6 @@ Em outro terminal, rode o frontend:
 ```bash
 python -m http.server 8000
 ```
-
 
 Em outro terminal, rode o actions:
 
